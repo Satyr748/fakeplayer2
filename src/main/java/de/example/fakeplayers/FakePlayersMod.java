@@ -3,7 +3,6 @@ package de.example.fakeplayers;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.minecraft.command.permission.PermissionCheck;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.text.Text;
@@ -26,7 +25,7 @@ public final class FakePlayersMod implements ModInitializer {
                             CommandManager.literal("fakeplayer")
                                     .requires(
                                             CommandManager.requirePermissionLevel(
-                                                    PermissionCheck.OPERATOR
+                                                    CommandManager.GAMEMASTERS_CHECK
                                             )
                                     )
                                     .executes(context -> {
