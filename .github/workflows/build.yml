@@ -26,14 +26,14 @@ jobs:
       - name: VexBot-Datei prüfen
         run: |
           ls -la
-          ls -la .libs
-          test -f ".libs/vexbot-3.2.34+mc1.21.11.jar"
+          ls -la libs
+          test -f "libs/vexbot-3.2.34+mc1.21.11.jar"
 
       - name: Loom-Cache löschen
         run: rm -rf ~/.gradle/caches/fabric-loom
 
       - name: Mod bauen
-        run: gradle build --no-daemon --refresh-dependencies
+        run: gradle build --no-daemon --refresh-dependencies --stacktrace
 
       - name: JAR speichern
         if: success()
