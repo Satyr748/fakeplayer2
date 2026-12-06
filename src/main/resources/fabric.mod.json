@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "fakeplayers",
+  "version": "${version}",
+  "name": "FakePlayers",
+  "description": "Server-side passive fake-player addon (feature implementation in progress).",
+  "environment": "server",
+  "entrypoints": {
+    "main": ["de.example.fakeplayers.FakePlayersMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "vexbot": ">=3.2.34"
+  }
+}

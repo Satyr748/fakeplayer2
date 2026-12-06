@@ -1,0 +1,1 @@
+The VexBot dependency JAR is placed here for local compilation. Do not remove unless replacing with an equivalent Maven dependency.
