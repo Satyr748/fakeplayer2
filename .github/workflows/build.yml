@@ -1,0 +1,43 @@
+name: Build FakePlayers Mod
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository herunterladen
+        uses: actions/checkout@v4
+
+      - name: Java 21 einrichten
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: temurin
+
+      - name: Gradle einrichten
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: VexBot-Datei prüfen
+        run: |
+          ls -la
+          ls -la .libs
+          test -f ".libs/vexbot-3.2.34+mc1.21.11.jar"
+
+      - name: Loom-Cache löschen
+        run: rm -rf ~/.gradle/caches/fabric-loom
+
+      - name: Mod bauen
+        run: gradle build --no-daemon --refresh-dependencies
+
+      - name: JAR speichern
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FakePlayers-Mod
+          path: build/libs/*.jar
